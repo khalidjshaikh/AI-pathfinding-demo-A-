@@ -120,7 +120,8 @@ function getNeighbors(node) {
 function drawPath(path) {
     // Clear previous path
     document.querySelectorAll('.cell').forEach(cell => {
-        if (!cell.classList.contains('obstacle') && !cell.classList.contains('start') && !cell.classList.contains('end')) {
+        // Clear 'path' class from all cells except 'start' and 'end'
+        if (!cell.classList.contains('start') && !cell.classList.contains('end')) {
             cell.classList.remove('path');
         }
     });
