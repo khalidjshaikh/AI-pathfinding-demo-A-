@@ -1,0 +1,88 @@
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 20px;
+    background-color: #f4f4f9;
+}
+
+h1 {
+    color: #333;
+}
+
+/* Control Styling */
+#controls {
+    margin-bottom: 20px;
+    display: flex;
+    gap: 10px;
+}
+
+#controls button {
+    padding: 10px 15px;
+    border: 2px solid #007bff;
+    background-color: white;
+    color: #007bff;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+#controls button:hover {
+    background-color: #e9f5ff;
+}
+
+#controls button.active {
+    background-color: #007bff;
+    color: white;
+    box-shadow: 0 2px 5px rgba(0, 123, 255, 0.5);
+}
+
+#current-mode-display {
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 10px;
+}
+/* End Control Styling */
+
+
+#grid-container {
+    display: grid;
+    /* This will be set by JavaScript based on the grid size */
+    grid-template-columns: repeat(20, 20px);
+    grid-template-rows: repeat(20, 20px);
+    border: 3px solid #333;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.cell {
+    width: 20px;
+    height: 20px;
+    border: 1px solid #ddd;
+    box-sizing: border-box;
+    cursor: pointer;
+    transition: background-color 0.1s;
+}
+
+.obstacle {
+    background-color: #333;
+}
+
+.start {
+    background-color: #007bff; /* Blue */
+    border: 2px solid #0056b3;
+}
+
+.end {
+    background-color: #dc3545; /* Red */
+    border: 2px solid #a71d2a;
+}
+
+.path {
+    background-color: #28a745; /* Green */
+}
+
+/* Hover effect for non-special cells to indicate they are clickable */
+.cell:not(.start):not(.end):hover {
+    background-color: #ccc;
+}
